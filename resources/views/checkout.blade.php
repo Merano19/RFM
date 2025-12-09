@@ -395,51 +395,6 @@
                     @endif
                 </div>
 
-                <!-- Shipping Information -->
-                <div class="shipping-info">
-                    <h2 class="section-title">Shipping Information</h2>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Full Name</label>
-                        <input type="text" class="form-input" placeholder="Enter your full name">
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Phone Number</label>
-                        <input type="tel" class="form-input" placeholder="+63 900 000 0000">
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Province</label>
-                            <select class="form-input">
-                                <option>Select Province</option>
-                                <option>Cebu</option>
-                                <option>Manila</option>
-                                <option>Davao</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">City</label>
-                            <select class="form-input">
-                                <option>Select City</option>
-                                <option>Cebu City</option>
-                                <option>Mandaue</option>
-                                <option>Lapu-Lapu</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Complete Address</label>
-                        <textarea class="form-input" rows="3" placeholder="House No., Street, Barangay"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Postal Code</label>
-                        <input type="text" class="form-input" placeholder="6000">
-                    </div>
-                </div>
             </div>
 
             <!-- Right Section -->
@@ -499,9 +454,9 @@
                         <div style="font-size: 12px; color: #666; margin-bottom: 8px;">Reward 42 RFM Points⭕</div>
                     </div>
 
-                    <button class="checkout-btn" style="margin-top: 20px;" {{ $cartCount == 0 ? 'disabled' : '' }}>
-                        Checkout Now ({{ $cartCount }})
-                        <div style="font-size: 12px; font-weight: 400; margin-top: 4px;">💰 Coupon Savings!</div>
+                    <button class="checkout-btn" onclick="proceedToShipping()" style="margin-top: 20px;" {{ $cartCount == 0 ? 'disabled' : '' }}>
+                        Proceed to Shipping ({{ $cartCount }})
+                        <div style="font-size: 12px; font-weight: 400; margin-top: 4px;">Continue to next step →</div>
                     </button>
 
                     <div style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">
@@ -544,6 +499,11 @@
     </div>
 
     <script>
+        // Proceed to shipping function
+        function proceedToShipping() {
+            window.location.href = '/shipping';
+        }
+
         // Update quantity function
         function updateQuantity(index, change) {
             fetch('/cart/update', {

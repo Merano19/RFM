@@ -19,6 +19,18 @@ Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
 
+Route::get('/shipping', function () {
+    return view('shipping');
+})->name('shipping');
+
+Route::get('/payment', function () {
+    return view('payment');
+})->name('payment');
+
+Route::get('/order-complete', function () {
+    return view('order-complete');
+})->name('order-complete');
+
 // Cart routes
 Route::post('/cart/add', function (Illuminate\Http\Request $request) {
     $cart = session('cart', []);
@@ -84,6 +96,42 @@ Route::post('/cart/remove', function (Illuminate\Http\Request $request) {
     
     return redirect()->route('checkout');
 });
+
+Route::post('/shipping/save', function (Illuminate\Http\Request $request) {
+    $shippingData = $request->all();
+    session(['shipping' => $shippingData]);
+    
+    return response()->json([
+        'success' => true
+    ]);
+});
+
+Route::post('/order/complete', function (Illuminate\Http\Request $request) {
+    $orderData = [
+        'orderNumber' => 'RFM' . date('Ymd') . rand(1000, 9999),
+        'orderDate' => now(),
+        'cart' => session('cart', []),
+        'shipping' => session('shipping', []),
+        'paymentMethod' => $request->paymentMethod
+    ];
+    
+    session(['order' => $orderData]);
+    session(['paymentMethod' => $request->paymentMethod]);
+    
+    return response()->json([
+        'success' => true,
+        'orderNumber' => $orderData['orderNumber']
+    ]);
+});
+
+Route::post('/cart/clear', function () {
+    session()->forget('cart');
+    
+    return response()->json([
+        'success' => true
+    ]);
+});
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
