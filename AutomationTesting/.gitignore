@@ -1,0 +1,25 @@
+# Ignore Maven build directory
+target/
+
+# Ignore IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Ignore test output
+test-output/
+screenshots/
+reports/
+
+# Ignore logs
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore compiled class files
+*.class
